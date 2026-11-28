@@ -198,3 +198,14 @@ export function triangular(n) {
   }
   return (n * (n + 1)) / 2;
 }
+
+export function isPerfectSquare(n) {
+  if (!Number.isInteger(n)) {
+    throw new RangeError("isPerfectSquare: n must be an integer");
+  }
+  if (n < 0) {
+    return false;
+  }
+  const root = Math.round(Math.sqrt(n));
+  return root * root === n;
+}

@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { abs, add, clamp, cube, digitSum, factorial, fibonacci, gcd, isEven, isOdd, isPrime, lcm, lerp, max, mean, median, min, multiply, product, range, sign, square, subtract, sum, triangular } from "../src/math.mjs";
+import { abs, add, clamp, cube, digitSum, factorial, fibonacci, gcd, isEven, isOdd, isPerfectSquare, isPrime, lcm, lerp, max, mean, median, min, multiply, product, range, sign, square, subtract, sum, triangular } from "../src/math.mjs";
 
 test("add", () => {
   assert.equal(add(2, 3), 5);
@@ -209,4 +209,15 @@ test("triangular", () => {
   assert.equal(triangular(10), 55);
   assert.throws(() => triangular(-1), { name: "RangeError", message: "triangular: n must be a non-negative integer" });
   assert.throws(() => triangular(2.5), { name: "RangeError", message: "triangular: n must be a non-negative integer" });
+});
+
+test("isPerfectSquare", () => {
+  assert.equal(isPerfectSquare(0), true);
+  assert.equal(isPerfectSquare(1), true);
+  assert.equal(isPerfectSquare(16), true);
+  assert.equal(isPerfectSquare(144), true);
+  assert.equal(isPerfectSquare(2), false);
+  assert.equal(isPerfectSquare(15), false);
+  assert.equal(isPerfectSquare(-4), false);
+  assert.throws(() => isPerfectSquare(2.5), { name: "RangeError", message: "isPerfectSquare: n must be an integer" });
 });
