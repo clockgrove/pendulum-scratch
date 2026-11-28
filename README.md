@@ -165,6 +165,13 @@ import { fibonacci } from "./src/math.mjs";
 fibonacci(10); // 55
 ```
 
+It also exports `triangular(n)`, which returns the `n`th triangular number, `n * (n + 1) / 2`. It throws a `RangeError` when `n` is negative or not an integer.
+
+```js
+import { triangular } from "./src/math.mjs";
+triangular(4); // 10
+```
+
 ## Stats command
 
 `node src/stats.mjs` reads numbers from standard input and prints one JSON object with their `count`, `mean`, `median`, `min` and `max`.
