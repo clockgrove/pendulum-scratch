@@ -191,3 +191,10 @@ export function fibonacci(n) {
   }
   return a;
 }
+
+export function triangular(n) {
+  if (!Number.isInteger(n) || n < 0) {
+    throw new RangeError("triangular: n must be a non-negative integer");
+  }
+  return (n * (n + 1)) / 2;
+}

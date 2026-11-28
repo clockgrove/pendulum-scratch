@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { abs, add, clamp, cube, digitSum, factorial, fibonacci, gcd, isEven, isOdd, isPrime, lcm, lerp, max, mean, median, min, multiply, product, range, sign, square, subtract, sum } from "../src/math.mjs";
+import { abs, add, clamp, cube, digitSum, factorial, fibonacci, gcd, isEven, isOdd, isPrime, lcm, lerp, max, mean, median, min, multiply, product, range, sign, square, subtract, sum, triangular } from "../src/math.mjs";
 
 test("add", () => {
   assert.equal(add(2, 3), 5);
@@ -200,4 +200,13 @@ test("fibonacci", () => {
   assert.equal(fibonacci(20), 6765);
   assert.throws(() => fibonacci(-1), { name: "RangeError", message: "fibonacci: n must be a non-negative integer" });
   assert.throws(() => fibonacci(2.5), { name: "RangeError", message: "fibonacci: n must be a non-negative integer" });
+});
+
+test("triangular", () => {
+  assert.equal(triangular(0), 0);
+  assert.equal(triangular(1), 1);
+  assert.equal(triangular(4), 10);
+  assert.equal(triangular(10), 55);
+  assert.throws(() => triangular(-1), { name: "RangeError", message: "triangular: n must be a non-negative integer" });
+  assert.throws(() => triangular(2.5), { name: "RangeError", message: "triangular: n must be a non-negative integer" });
 });
