@@ -172,6 +172,13 @@ import { triangular } from "./src/math.mjs";
 triangular(4); // 10
 ```
 
+It also exports `isPerfectSquare(n)`, which returns `true` when the integer `n` is the square of an integer and `false` otherwise, including for negative `n`. It throws a `RangeError` when `n` is not an integer.
+
+```js
+import { isPerfectSquare } from "./src/math.mjs";
+isPerfectSquare(16); // true
+```
+
 ## Stats command
 
 `node src/stats.mjs` reads numbers from standard input and prints one JSON object with their `count`, `mean`, `median`, `min` and `max`.
