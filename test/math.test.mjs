@@ -189,7 +189,11 @@ test("digitSum", () => {
   assert.equal(digitSum(7), 7);
   assert.equal(digitSum(1234), 10);
   assert.equal(digitSum(-56), 11);
-  assert.throws(() => digitSum(1.5), { name: "TypeError", message: "digitSum: n must be an integer" });
+  assert.equal(digitSum(42), 6);
+  assert.equal(digitSum(-1000), 1);
+  assert.equal(digitSum(123456789), 45);
+  assert.throws(() => digitSum(1.5), RangeError);
+  assert.throws(() => digitSum(1.5), { name: "RangeError", message: "digitSum: n must be an integer" });
 });
 
 test("fibonacci", () => {

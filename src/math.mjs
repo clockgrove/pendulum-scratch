@@ -169,7 +169,7 @@ export function isPrime(n) {
 
 export function digitSum(n) {
   if (!Number.isInteger(n)) {
-    throw new TypeError("digitSum: n must be an integer");
+    throw new RangeError("digitSum: n must be an integer");
   }
   let x = Math.abs(n);
   let total = 0;

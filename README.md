@@ -151,7 +151,7 @@ import { isPrime } from "./src/math.mjs";
 isPrime(13); // true
 ```
 
-It also exports `digitSum(n)`, which returns the sum of the decimal digits of the integer `n`, ignoring its sign. It throws a `TypeError` when `n` is not an integer.
+It also exports `digitSum(n)`, which returns the sum of the decimal digits of the integer `n`, ignoring its sign. It throws a `RangeError` when `n` is not an integer.
 
 ```js
 import { digitSum } from "./src/math.mjs";
