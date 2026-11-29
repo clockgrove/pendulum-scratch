@@ -222,3 +222,16 @@ export function isPowerOfTwo(n) {
   }
   return n === 1;
 }
+
+export function digitCount(n) {
+  if (!Number.isInteger(n)) {
+    throw new RangeError("digitCount: n must be an integer");
+  }
+  let x = Math.abs(n);
+  let count = 1;
+  while (x >= 10) {
+    x = Math.floor(x / 10);
+    count++;
+  }
+  return count;
+}

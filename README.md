@@ -186,6 +186,13 @@ import { isPowerOfTwo } from "./src/math.mjs";
 isPowerOfTwo(64); // true
 ```
 
+It also exports `digitCount(n)`, which returns the number of decimal digits in the absolute value of the integer `n`, with `digitCount(0)` = `1`. It throws a `RangeError` when `n` is not an integer.
+
+```js
+import { digitCount } from "./src/math.mjs";
+digitCount(-1000); // 4
+```
+
 ## Stats command
 
 `node src/stats.mjs` reads numbers from standard input and prints one JSON object with their `count`, `mean`, `median`, `min` and `max`.

@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { abs, add, clamp, cube, digitSum, factorial, fibonacci, gcd, isEven, isOdd, isPerfectSquare, isPowerOfTwo, isPrime, lcm, lerp, max, mean, median, min, multiply, product, range, sign, square, subtract, sum, triangular } from "../src/math.mjs";
+import { abs, add, clamp, cube, digitCount, digitSum, factorial, fibonacci, gcd, isEven, isOdd, isPerfectSquare, isPowerOfTwo, isPrime, lcm, lerp, max, mean, median, min, multiply, product, range, sign, square, subtract, sum, triangular } from "../src/math.mjs";
 
 test("add", () => {
   assert.equal(add(2, 3), 5);
@@ -234,4 +234,14 @@ test("isPowerOfTwo", () => {
   assert.equal(isPowerOfTwo(-8), false);
   assert.equal(isPowerOfTwo(2 ** 40 + 2), false);
   assert.throws(() => isPowerOfTwo(1.5), { name: "RangeError", message: "isPowerOfTwo: n must be an integer" });
+});
+
+test("digitCount", () => {
+  assert.equal(digitCount(0), 1);
+  assert.equal(digitCount(7), 1);
+  assert.equal(digitCount(42), 2);
+  assert.equal(digitCount(-1000), 4);
+  assert.equal(digitCount(123456789), 9);
+  assert.equal(digitCount(-7), 1);
+  assert.throws(() => digitCount(1.5), { name: "RangeError", message: "digitCount: n must be an integer" });
 });
