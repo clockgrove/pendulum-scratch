@@ -235,3 +235,16 @@ export function digitCount(n) {
   }
   return count;
 }
+
+export function reverseDigits(n) {
+  if (!Number.isInteger(n)) {
+    throw new RangeError("reverseDigits: n must be an integer");
+  }
+  let x = Math.abs(n);
+  let result = 0;
+  while (x > 0) {
+    result = result * 10 + (x % 10);
+    x = Math.floor(x / 10);
+  }
+  return n < 0 ? -result : result;
+}
