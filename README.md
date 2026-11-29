@@ -179,6 +179,13 @@ import { isPerfectSquare } from "./src/math.mjs";
 isPerfectSquare(16); // true
 ```
 
+It also exports `isPowerOfTwo(n)`, which returns `true` when the integer `n` is a positive power of two (1, 2, 4, 8, …) and `false` otherwise, including for `0` and negative `n`. It throws a `RangeError` when `n` is not an integer.
+
+```js
+import { isPowerOfTwo } from "./src/math.mjs";
+isPowerOfTwo(64); // true
+```
+
 ## Stats command
 
 `node src/stats.mjs` reads numbers from standard input and prints one JSON object with their `count`, `mean`, `median`, `min` and `max`.

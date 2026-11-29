@@ -209,3 +209,16 @@ export function isPerfectSquare(n) {
   const root = Math.round(Math.sqrt(n));
   return root * root === n;
 }
+
+export function isPowerOfTwo(n) {
+  if (!Number.isInteger(n)) {
+    throw new RangeError("isPowerOfTwo: n must be an integer");
+  }
+  if (n < 1) {
+    return false;
+  }
+  while (n % 2 === 0) {
+    n /= 2;
+  }
+  return n === 1;
+}
