@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { abs, add, clamp, cube, digitSum, factorial, fibonacci, gcd, isEven, isOdd, isPerfectSquare, isPrime, lcm, lerp, max, mean, median, min, multiply, product, range, sign, square, subtract, sum, triangular } from "../src/math.mjs";
+import { abs, add, clamp, cube, digitSum, factorial, fibonacci, gcd, isEven, isOdd, isPerfectSquare, isPowerOfTwo, isPrime, lcm, lerp, max, mean, median, min, multiply, product, range, sign, square, subtract, sum, triangular } from "../src/math.mjs";
 
 test("add", () => {
   assert.equal(add(2, 3), 5);
@@ -220,4 +220,18 @@ test("isPerfectSquare", () => {
   assert.equal(isPerfectSquare(15), false);
   assert.equal(isPerfectSquare(-4), false);
   assert.throws(() => isPerfectSquare(2.5), { name: "RangeError", message: "isPerfectSquare: n must be an integer" });
+});
+
+test("isPowerOfTwo", () => {
+  assert.equal(isPowerOfTwo(1), true);
+  assert.equal(isPowerOfTwo(2), true);
+  assert.equal(isPowerOfTwo(64), true);
+  assert.equal(isPowerOfTwo(1024), true);
+  assert.equal(isPowerOfTwo(2 ** 40), true);
+  assert.equal(isPowerOfTwo(0), false);
+  assert.equal(isPowerOfTwo(3), false);
+  assert.equal(isPowerOfTwo(12), false);
+  assert.equal(isPowerOfTwo(-8), false);
+  assert.equal(isPowerOfTwo(2 ** 40 + 2), false);
+  assert.throws(() => isPowerOfTwo(1.5), { name: "RangeError", message: "isPowerOfTwo: n must be an integer" });
 });
