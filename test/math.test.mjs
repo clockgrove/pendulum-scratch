@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { abs, add, clamp, cube, digitCount, digitSum, factorial, fibonacci, gcd, isEven, isOdd, isPerfectSquare, isPowerOfTwo, isPrime, lcm, lerp, max, mean, median, min, multiply, product, range, sign, square, subtract, sum, triangular } from "../src/math.mjs";
+import { abs, add, clamp, cube, digitCount, digitSum, factorial, fibonacci, gcd, isEven, isOdd, isPerfectSquare, isPowerOfTwo, isPrime, lcm, lerp, max, mean, median, min, multiply, product, range, reverseDigits, sign, square, subtract, sum, triangular } from "../src/math.mjs";
 
 test("add", () => {
   assert.equal(add(2, 3), 5);
@@ -248,4 +248,13 @@ test("digitCount", () => {
   assert.equal(digitCount(123456789), 9);
   assert.equal(digitCount(-7), 1);
   assert.throws(() => digitCount(1.5), { name: "RangeError", message: "digitCount: n must be an integer" });
+});
+
+test("reverseDigits", () => {
+  assert.equal(reverseDigits(0), 0);
+  assert.equal(reverseDigits(7), 7);
+  assert.equal(reverseDigits(120), 21);
+  assert.equal(reverseDigits(-345), -543);
+  assert.equal(reverseDigits(123456789), 987654321);
+  assert.throws(() => reverseDigits(1.5), { name: "RangeError", message: "reverseDigits: n must be an integer" });
 });
