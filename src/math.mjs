@@ -248,3 +248,16 @@ export function reverseDigits(n) {
   }
   return n < 0 ? -result : result;
 }
+
+export function digitProduct(n) {
+  if (!Number.isInteger(n)) {
+    throw new RangeError("digitProduct: n must be an integer");
+  }
+  let x = Math.abs(n);
+  let result = 1;
+  do {
+    result *= x % 10;
+    x = Math.floor(x / 10);
+  } while (x > 0);
+  return result;
+}
