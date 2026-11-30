@@ -261,3 +261,16 @@ export function digitProduct(n) {
   } while (x > 0);
   return result;
 }
+
+export function digitMax(n) {
+  if (!Number.isInteger(n)) {
+    throw new RangeError("digitMax: n must be an integer");
+  }
+  let x = Math.abs(n);
+  let result = 0;
+  do {
+    result = Math.max(result, x % 10);
+    x = Math.floor(x / 10);
+  } while (x > 0);
+  return result;
+}
