@@ -274,3 +274,16 @@ export function digitMax(n) {
   } while (x > 0);
   return result;
 }
+
+export function digitMin(n) {
+  if (!Number.isInteger(n)) {
+    throw new RangeError("digitMin: n must be an integer");
+  }
+  let x = Math.abs(n);
+  let result = 9;
+  do {
+    result = Math.min(result, x % 10);
+    x = Math.floor(x / 10);
+  } while (x > 0);
+  return result;
+}
