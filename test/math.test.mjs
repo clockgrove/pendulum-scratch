@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { abs, add, clamp, cube, digitCount, digitMax, digitMean, digitMin, digitRange, digitProduct, digitSum, factorial, fibonacci, gcd, isEven, isOdd, isPalindromeNumber, isPerfectSquare, isPowerOfTwo, isPrime, lcm, lerp, max, mean, median, min, multiply, product, range, reverseDigits, sign, square, subtract, sum, triangular } from "../src/math.mjs";
+import { abs, add, clamp, cube, digitCount, digitMax, digitMean, digitMin, digitRange, digitProduct, digitSquareSum, digitSum, factorial, fibonacci, gcd, isEven, isOdd, isPalindromeNumber, isPerfectSquare, isPowerOfTwo, isPrime, lcm, lerp, max, mean, median, min, multiply, product, range, reverseDigits, sign, square, subtract, sum, triangular } from "../src/math.mjs";
 
 test("add", () => {
   assert.equal(add(2, 3), 5);
@@ -312,4 +312,13 @@ test("digitMean", () => {
   assert.equal(digitMean(-123), 2);
   assert.equal(digitMean(19), 5);
   assert.throws(() => digitMean(1.5), { name: "RangeError", message: "digitMean: n must be an integer" });
+});
+
+test("digitSquareSum", () => {
+  assert.equal(digitSquareSum(0), 0);
+  assert.equal(digitSquareSum(7), 49);
+  assert.equal(digitSquareSum(12), 5);
+  assert.equal(digitSquareSum(-34), 25);
+  assert.equal(digitSquareSum(999), 243);
+  assert.throws(() => digitSquareSum(1.5), { name: "RangeError", message: "digitSquareSum: n must be an integer" });
 });
