@@ -294,3 +294,11 @@ export function digitRange(n) {
   }
   return digitMax(n) - digitMin(n);
 }
+
+export function isPalindromeNumber(n) {
+  if (!Number.isInteger(n)) {
+    throw new RangeError("isPalindromeNumber: n must be an integer");
+  }
+  const digits = BigInt(Math.abs(n)).toString();
+  return digits === [...digits].reverse().join("");
+}
