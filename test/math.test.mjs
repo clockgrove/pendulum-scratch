@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { abs, add, clamp, cube, digitCount, digitMax, digitMin, digitProduct, digitSum, factorial, fibonacci, gcd, isEven, isOdd, isPerfectSquare, isPowerOfTwo, isPrime, lcm, lerp, max, mean, median, min, multiply, product, range, reverseDigits, sign, square, subtract, sum, triangular } from "../src/math.mjs";
+import { abs, add, clamp, cube, digitCount, digitMax, digitMin, digitRange, digitProduct, digitSum, factorial, fibonacci, gcd, isEven, isOdd, isPerfectSquare, isPowerOfTwo, isPrime, lcm, lerp, max, mean, median, min, multiply, product, range, reverseDigits, sign, square, subtract, sum, triangular } from "../src/math.mjs";
 
 test("add", () => {
   assert.equal(add(2, 3), 5);
@@ -284,4 +284,13 @@ test("digitMin", () => {
   assert.equal(digitMin(-1923), 1);
   assert.equal(digitMin(1111), 1);
   assert.throws(() => digitMin(1.5), { name: "RangeError", message: "digitMin: n must be an integer" });
+});
+
+test("digitRange", () => {
+  assert.equal(digitRange(0), 0);
+  assert.equal(digitRange(7), 0);
+  assert.equal(digitRange(42), 2);
+  assert.equal(digitRange(-1923), 8);
+  assert.equal(digitRange(1111), 0);
+  assert.throws(() => digitRange(1.5), { name: "RangeError", message: "digitRange: n must be an integer" });
 });
