@@ -287,3 +287,10 @@ export function digitMin(n) {
   } while (x > 0);
   return result;
 }
+
+export function digitRange(n) {
+  if (!Number.isInteger(n)) {
+    throw new RangeError("digitRange: n must be an integer");
+  }
+  return digitMax(n) - digitMin(n);
+}
