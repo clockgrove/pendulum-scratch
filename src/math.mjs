@@ -302,3 +302,10 @@ export function isPalindromeNumber(n) {
   const digits = BigInt(Math.abs(n)).toString();
   return digits === [...digits].reverse().join("");
 }
+
+export function digitMean(n) {
+  if (!Number.isInteger(n)) {
+    throw new RangeError("digitMean: n must be an integer");
+  }
+  return digitSum(n) / digitCount(n);
+}
