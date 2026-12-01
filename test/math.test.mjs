@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { abs, add, clamp, cube, digitCount, digitMax, digitMin, digitRange, digitProduct, digitSum, factorial, fibonacci, gcd, isEven, isOdd, isPerfectSquare, isPowerOfTwo, isPrime, lcm, lerp, max, mean, median, min, multiply, product, range, reverseDigits, sign, square, subtract, sum, triangular } from "../src/math.mjs";
+import { abs, add, clamp, cube, digitCount, digitMax, digitMin, digitRange, digitProduct, digitSum, factorial, fibonacci, gcd, isEven, isOdd, isPalindromeNumber, isPerfectSquare, isPowerOfTwo, isPrime, lcm, lerp, max, mean, median, min, multiply, product, range, reverseDigits, sign, square, subtract, sum, triangular } from "../src/math.mjs";
 
 test("add", () => {
   assert.equal(add(2, 3), 5);
@@ -293,4 +293,14 @@ test("digitRange", () => {
   assert.equal(digitRange(-1923), 8);
   assert.equal(digitRange(1111), 0);
   assert.throws(() => digitRange(1.5), { name: "RangeError", message: "digitRange: n must be an integer" });
+});
+
+test("isPalindromeNumber", () => {
+  assert.equal(isPalindromeNumber(0), true);
+  assert.equal(isPalindromeNumber(7), true);
+  assert.equal(isPalindromeNumber(121), true);
+  assert.equal(isPalindromeNumber(-1221), true);
+  assert.equal(isPalindromeNumber(42), false);
+  assert.equal(isPalindromeNumber(1231), false);
+  assert.throws(() => isPalindromeNumber(1.5), { name: "RangeError", message: "isPalindromeNumber: n must be an integer" });
 });
