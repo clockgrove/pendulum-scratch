@@ -309,3 +309,17 @@ export function digitMean(n) {
   }
   return digitSum(n) / digitCount(n);
 }
+
+export function digitSquareSum(n) {
+  if (!Number.isInteger(n)) {
+    throw new RangeError("digitSquareSum: n must be an integer");
+  }
+  let x = Math.abs(n);
+  let total = 0;
+  while (x > 0) {
+    const d = x % 10;
+    total += d * d;
+    x = Math.floor(x / 10);
+  }
+  return total;
+}
