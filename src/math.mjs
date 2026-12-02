@@ -353,3 +353,19 @@ export function oddDigitCount(n) {
   } while (x > 0);
   return count;
 }
+
+export function oddDigitSum(n) {
+  if (!Number.isInteger(n)) {
+    throw new RangeError("oddDigitSum: n must be an integer");
+  }
+  let x = Math.abs(n);
+  let sum = 0;
+  do {
+    const d = x % 10;
+    if (d % 2 === 1) {
+      sum += d;
+    }
+    x = Math.floor(x / 10);
+  } while (x > 0);
+  return sum;
+}
