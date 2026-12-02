@@ -338,3 +338,18 @@ export function evenDigitCount(n) {
   } while (x > 0);
   return count;
 }
+
+export function oddDigitCount(n) {
+  if (!Number.isInteger(n)) {
+    throw new RangeError("oddDigitCount: n must be an integer");
+  }
+  let x = Math.abs(n);
+  let count = 0;
+  do {
+    if ((x % 10) % 2 === 1) {
+      count++;
+    }
+    x = Math.floor(x / 10);
+  } while (x > 0);
+  return count;
+}
