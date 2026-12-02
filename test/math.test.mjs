@@ -332,6 +332,15 @@ test("evenDigitCount", () => {
   assert.throws(() => evenDigitCount(1.5), { name: "RangeError", message: "evenDigitCount: n must be an integer" });
 });
 
+test("evenDigitCount: issue #133 acceptance values", () => {
+  assert.equal(evenDigitCount(2468), 4);
+  assert.equal(evenDigitCount(1357), 0);
+  assert.equal(evenDigitCount(0), 1);
+  assert.equal(evenDigitCount(-204), 3);
+  assert.throws(() => evenDigitCount(2.5), { name: "RangeError", message: "evenDigitCount: n must be an integer" });
+  assert.throws(() => oddDigitCount(2.5), RangeError);
+});
+
 test("oddDigitCount", () => {
   assert.equal(oddDigitCount(0), 0);
   assert.equal(oddDigitCount(7), 1);
