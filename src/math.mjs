@@ -323,3 +323,18 @@ export function digitSquareSum(n) {
   }
   return total;
 }
+
+export function evenDigitCount(n) {
+  if (!Number.isInteger(n)) {
+    throw new RangeError("evenDigitCount: n must be an integer");
+  }
+  let x = Math.abs(n);
+  let count = 0;
+  do {
+    if ((x % 10) % 2 === 0) {
+      count++;
+    }
+    x = Math.floor(x / 10);
+  } while (x > 0);
+  return count;
+}
