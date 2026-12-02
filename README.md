@@ -221,3 +221,5 @@ printf '1.7976931348623157e308 1.7976931348623157e308 1.7976931348623157e308\n' 
 On invalid input the command prints one message on standard error, prints nothing on standard output, and exits with status 1. This covers empty or whitespace-only input, malformed numbers, values that are not finite (such as `1e999`), and results that are not finite.
 
 <!-- no-queue check 2026-12-02T11:01:39Z -->
+
+<!-- no-queue check 2026-12-02T12:20:52Z -->
