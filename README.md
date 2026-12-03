@@ -237,3 +237,5 @@ On invalid input the command prints one message on standard error, prints nothin
 <!-- no-queue check 2026-12-02T11:01:39Z -->
 
 <!-- no-queue check 2026-12-02T12:20:52Z -->
+
+<!-- behind-no-queue scenario 2026-12-03T04:03:32.606Z -->
