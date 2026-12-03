@@ -193,6 +193,13 @@ import { digitCount } from "./src/math.mjs";
 digitCount(-1000); // 4
 ```
 
+It also exports `countDigit(n, d)`, which returns how many times the decimal digit `d` appears in the integer `n`, ignoring its sign, with `countDigit(0, 0)` = `1`. It throws a `RangeError` when `n` is not an integer or `d` is not an integer from 0 to 9.
+
+```js
+import { countDigit } from "./src/math.mjs";
+countDigit(-505, 5); // 2
+```
+
 ## Stats command
 
 `node src/stats.mjs` reads numbers from standard input and prints one JSON object with their `count`, `mean`, `median`, `min` and `max`.

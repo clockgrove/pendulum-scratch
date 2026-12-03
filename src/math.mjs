@@ -385,3 +385,21 @@ export function evenDigitSum(n) {
   }
   return sum;
 }
+
+export function countDigit(n, d) {
+  if (!Number.isInteger(n)) {
+    throw new RangeError("countDigit: n must be an integer");
+  }
+  if (!Number.isInteger(d) || d < 0 || d > 9) {
+    throw new RangeError("countDigit: d must be an integer from 0 to 9");
+  }
+  let x = Math.abs(n);
+  let count = 0;
+  do {
+    if (x % 10 === d) {
+      count++;
+    }
+    x = Math.floor(x / 10);
+  } while (x > 0);
+  return count;
+}
