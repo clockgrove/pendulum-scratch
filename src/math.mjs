@@ -458,3 +458,14 @@ export function nonZeroDigitCount(n) {
   }
   return count;
 }
+
+export function leadingDigit(n) {
+  if (!Number.isInteger(n)) {
+    throw new RangeError("leadingDigit: n must be an integer");
+  }
+  let x = Math.abs(n);
+  while (x >= 10) {
+    x = Math.floor(x / 10);
+  }
+  return x;
+}
