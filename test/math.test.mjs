@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { abs, add, clamp, countDigit, cube, digitCount, digitalRoot, digitMax, digitMean, digitMin, digitRange, digitProduct, digitSquareSum, digitSum, evenDigitCount, evenDigitSum, factorial, fibonacci, gcd, isEven, isOdd, isPalindromeNumber, isPerfectSquare, isPowerOfTwo, isPrime, lcm, leadingDigit, lerp, max, mean, median, min, multiply, nonZeroDigitCount, oddDigitCount, oddDigitSum, product, range, reverseDigits, sign, square, subtract, sum, trailingZeroCount, triangular, uniqueDigitCount } from "../src/math.mjs";
+import { abs, add, clamp, countDigit, cube, digitCount, digitalRoot, digitMax, digitMean, digitMin, digitRange, digitProduct, digitSquareSum, digitsNonDecreasing, digitSum, evenDigitCount, evenDigitSum, factorial, fibonacci, gcd, isEven, isOdd, isPalindromeNumber, isPerfectSquare, isPowerOfTwo, isPrime, lcm, leadingDigit, lerp, max, mean, median, min, multiply, nonZeroDigitCount, oddDigitCount, oddDigitSum, product, range, reverseDigits, sign, square, subtract, sum, trailingZeroCount, triangular, uniqueDigitCount } from "../src/math.mjs";
 
 test("add", () => {
   assert.equal(add(2, 3), 5);
@@ -447,4 +447,18 @@ test("leadingDigit: non-integer throws RangeError", () => {
   const expected = { name: "RangeError", message: "leadingDigit: n must be an integer" };
   assert.throws(() => leadingDigit(1.5), expected);
   assert.throws(() => leadingDigit(NaN), expected);
+});
+
+test("digitsNonDecreasing: issue #162 acceptance values", () => {
+  assert.equal(digitsNonDecreasing(1234), true);
+  assert.equal(digitsNonDecreasing(1223), true);
+  assert.equal(digitsNonDecreasing(321), false);
+  assert.equal(digitsNonDecreasing(0), true);
+  assert.equal(digitsNonDecreasing(-135), true);
+});
+
+test("digitsNonDecreasing: non-integer throws RangeError", () => {
+  const expected = { name: "RangeError", message: "digitsNonDecreasing: n must be an integer" };
+  assert.throws(() => digitsNonDecreasing(1.5), expected);
+  assert.throws(() => digitsNonDecreasing(NaN), expected);
 });
