@@ -489,3 +489,22 @@ export function digitsNonDecreasing(n) {
   }
   return true;
 }
+
+/** The sign is ignored: digitsNonIncreasing(-531) === true. */
+export function digitsNonIncreasing(n) {
+  if (!Number.isInteger(n)) {
+    throw new RangeError("digitsNonIncreasing: n must be an integer");
+  }
+  let x = Math.abs(n);
+  let right = x % 10;
+  x = Math.floor(x / 10);
+  while (x > 0) {
+    const digit = x % 10;
+    if (digit < right) {
+      return false;
+    }
+    right = digit;
+    x = Math.floor(x / 10);
+  }
+  return true;
+}
