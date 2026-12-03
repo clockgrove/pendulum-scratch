@@ -428,6 +428,7 @@ export function digitalRoot(n) {
   return x;
 }
 
+/** Returns the leading digit of |n|: the sign is ignored, so leadingDigit(-4096) returns 4. */
 export function leadingDigit(n) {
   if (!Number.isInteger(n)) {
     throw new RangeError("leadingDigit: n must be an integer");
