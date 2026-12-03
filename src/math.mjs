@@ -427,3 +427,19 @@ export function digitalRoot(n) {
   }
   return x;
 }
+
+export function trailingZeroCount(n) {
+  if (!Number.isInteger(n)) {
+    throw new RangeError("trailingZeroCount: n must be an integer");
+  }
+  let x = Math.abs(n);
+  if (x === 0) {
+    return 1;
+  }
+  let count = 0;
+  while (x % 10 === 0) {
+    count++;
+    x /= 10;
+  }
+  return count;
+}
