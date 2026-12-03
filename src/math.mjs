@@ -369,3 +369,19 @@ export function oddDigitSum(n) {
   }
   return sum;
 }
+
+export function evenDigitSum(n) {
+  if (!Number.isInteger(n)) {
+    throw new RangeError("evenDigitSum: n must be an integer");
+  }
+  let x = Math.abs(n);
+  let sum = 0;
+  while (x > 0) {
+    const d = x % 10;
+    if (d % 2 === 0) {
+      sum += d;
+    }
+    x = Math.floor(x / 10);
+  }
+  return sum;
+}
