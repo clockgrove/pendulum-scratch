@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { abs, add, clamp, countDigit, cube, digitCount, digitMax, digitMean, digitMin, digitRange, digitProduct, digitSquareSum, digitSum, evenDigitCount, evenDigitSum, factorial, fibonacci, gcd, isEven, isOdd, isPalindromeNumber, isPerfectSquare, isPowerOfTwo, isPrime, lcm, lerp, max, mean, median, min, multiply, oddDigitCount, oddDigitSum, product, range, reverseDigits, sign, square, subtract, sum, triangular, uniqueDigitCount } from "../src/math.mjs";
+import { abs, add, clamp, countDigit, cube, digitCount, digitalRoot, digitMax, digitMean, digitMin, digitRange, digitProduct, digitSquareSum, digitSum, evenDigitCount, evenDigitSum, factorial, fibonacci, gcd, isEven, isOdd, isPalindromeNumber, isPerfectSquare, isPowerOfTwo, isPrime, lcm, lerp, max, mean, median, min, multiply, oddDigitCount, oddDigitSum, product, range, reverseDigits, sign, square, subtract, sum, triangular, uniqueDigitCount } from "../src/math.mjs";
 
 test("add", () => {
   assert.equal(add(2, 3), 5);
@@ -395,4 +395,17 @@ test("uniqueDigitCount: non-integer throws RangeError", () => {
   const expected = { name: "RangeError", message: "uniqueDigitCount: n must be an integer" };
   assert.throws(() => uniqueDigitCount(1.5), expected);
   assert.throws(() => uniqueDigitCount(NaN), expected);
+});
+
+test("digitalRoot: issue #145 acceptance values", () => {
+  assert.equal(digitalRoot(0), 0);
+  assert.equal(digitalRoot(9), 9);
+  assert.equal(digitalRoot(38), 2);
+  assert.equal(digitalRoot(-493193), 2);
+});
+
+test("digitalRoot: non-integer throws RangeError", () => {
+  const expected = { name: "RangeError", message: "digitalRoot: n must be an integer" };
+  assert.throws(() => digitalRoot(1.5), expected);
+  assert.throws(() => digitalRoot(NaN), expected);
 });
