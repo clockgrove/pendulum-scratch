@@ -459,6 +459,7 @@ export function nonZeroDigitCount(n) {
   return count;
 }
 
+/** For a negative argument, returns the leading digit of its absolute value (leadingDigit(-4096) === 4). */
 export function leadingDigit(n) {
   if (!Number.isInteger(n)) {
     throw new RangeError("leadingDigit: n must be an integer");
