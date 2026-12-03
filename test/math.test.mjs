@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { abs, add, clamp, countDigit, cube, digitCount, digitalRoot, digitMax, digitMean, digitMin, digitRange, digitProduct, digitSquareSum, digitSum, evenDigitCount, evenDigitSum, factorial, fibonacci, gcd, isEven, isOdd, isPalindromeNumber, isPerfectSquare, isPowerOfTwo, isPrime, lcm, lerp, max, mean, median, min, multiply, oddDigitCount, oddDigitSum, product, range, reverseDigits, sign, square, subtract, sum, trailingZeroCount, triangular, uniqueDigitCount } from "../src/math.mjs";
+import { abs, add, clamp, countDigit, cube, digitCount, digitalRoot, digitMax, digitMean, digitMin, digitRange, digitProduct, digitSquareSum, digitSum, evenDigitCount, evenDigitSum, factorial, fibonacci, gcd, isEven, isOdd, isPalindromeNumber, isPerfectSquare, isPowerOfTwo, isPrime, lcm, lerp, max, mean, median, min, multiply, nonZeroDigitCount, oddDigitCount, oddDigitSum, product, range, reverseDigits, sign, square, subtract, sum, trailingZeroCount, triangular, uniqueDigitCount } from "../src/math.mjs";
 
 test("add", () => {
   assert.equal(add(2, 3), 5);
@@ -421,4 +421,17 @@ test("trailingZeroCount: non-integer throws RangeError", () => {
   const expected = { name: "RangeError", message: "trailingZeroCount: n must be an integer" };
   assert.throws(() => trailingZeroCount(1.5), expected);
   assert.throws(() => trailingZeroCount(NaN), expected);
+});
+
+test("nonZeroDigitCount: issue #157 acceptance values", () => {
+  assert.equal(nonZeroDigitCount(1203), 3);
+  assert.equal(nonZeroDigitCount(0), 0);
+  assert.equal(nonZeroDigitCount(1000), 1);
+  assert.equal(nonZeroDigitCount(-405), 2);
+});
+
+test("nonZeroDigitCount: non-integer throws RangeError", () => {
+  const expected = { name: "RangeError", message: "nonZeroDigitCount: n must be an integer" };
+  assert.throws(() => nonZeroDigitCount(1.5), expected);
+  assert.throws(() => nonZeroDigitCount(NaN), expected);
 });
