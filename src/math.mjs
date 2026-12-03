@@ -443,3 +443,18 @@ export function trailingZeroCount(n) {
   }
   return count;
 }
+
+export function nonZeroDigitCount(n) {
+  if (!Number.isInteger(n)) {
+    throw new RangeError("nonZeroDigitCount: n must be an integer");
+  }
+  let x = Math.abs(n);
+  let count = 0;
+  while (x > 0) {
+    if (x % 10 !== 0) {
+      count++;
+    }
+    x = Math.floor(x / 10);
+  }
+  return count;
+}
