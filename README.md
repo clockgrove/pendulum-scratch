@@ -200,6 +200,13 @@ import { countDigit } from "./src/math.mjs";
 countDigit(-505, 5); // 2
 ```
 
+It also exports `uniqueDigitCount(n)`, which returns how many distinct decimal digits the integer `n` has, ignoring its sign, with `uniqueDigitCount(0)` = `1`. It throws a `RangeError` when `n` is not an integer.
+
+```js
+import { uniqueDigitCount } from "./src/math.mjs";
+uniqueDigitCount(-707); // 2
+```
+
 ## Stats command
 
 `node src/stats.mjs` reads numbers from standard input and prints one JSON object with their `count`, `mean`, `median`, `min` and `max`.

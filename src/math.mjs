@@ -403,3 +403,16 @@ export function countDigit(n, d) {
   } while (x > 0);
   return count;
 }
+
+export function uniqueDigitCount(n) {
+  if (!Number.isInteger(n)) {
+    throw new RangeError("uniqueDigitCount: n must be an integer");
+  }
+  let x = Math.abs(n);
+  const seen = new Set();
+  do {
+    seen.add(x % 10);
+    x = Math.floor(x / 10);
+  } while (x > 0);
+  return seen.size;
+}
