@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { abs, add, clamp, countDigit, cube, digitCount, digitMax, digitMean, digitMin, digitRange, digitProduct, digitSquareSum, digitSum, evenDigitCount, evenDigitSum, factorial, fibonacci, gcd, isEven, isOdd, isPalindromeNumber, isPerfectSquare, isPowerOfTwo, isPrime, lcm, lerp, max, mean, median, min, multiply, oddDigitCount, oddDigitSum, product, range, reverseDigits, sign, square, subtract, sum, triangular } from "../src/math.mjs";
+import { abs, add, clamp, countDigit, cube, digitCount, digitMax, digitMean, digitMin, digitRange, digitProduct, digitSquareSum, digitSum, evenDigitCount, evenDigitSum, factorial, fibonacci, gcd, isEven, isOdd, isPalindromeNumber, isPerfectSquare, isPowerOfTwo, isPrime, lcm, lerp, max, mean, median, min, multiply, oddDigitCount, oddDigitSum, product, range, reverseDigits, sign, square, subtract, sum, triangular, uniqueDigitCount } from "../src/math.mjs";
 
 test("add", () => {
   assert.equal(add(2, 3), 5);
@@ -382,4 +382,17 @@ test("countDigit: bad input throws RangeError", () => {
   assert.throws(() => countDigit(123, -1), dMessage);
   assert.throws(() => countDigit(123, 10), dMessage);
   assert.throws(() => countDigit(123, 2.5), dMessage);
+});
+
+test("uniqueDigitCount: issue #142 acceptance values", () => {
+  assert.equal(uniqueDigitCount(112233), 3);
+  assert.equal(uniqueDigitCount(0), 1);
+  assert.equal(uniqueDigitCount(9876543210), 10);
+  assert.equal(uniqueDigitCount(-707), 2);
+});
+
+test("uniqueDigitCount: non-integer throws RangeError", () => {
+  const expected = { name: "RangeError", message: "uniqueDigitCount: n must be an integer" };
+  assert.throws(() => uniqueDigitCount(1.5), expected);
+  assert.throws(() => uniqueDigitCount(NaN), expected);
 });
