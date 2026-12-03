@@ -416,3 +416,14 @@ export function uniqueDigitCount(n) {
   } while (x > 0);
   return seen.size;
 }
+
+export function digitalRoot(n) {
+  if (!Number.isInteger(n)) {
+    throw new RangeError("digitalRoot: n must be an integer");
+  }
+  let x = Math.abs(n);
+  while (x > 9) {
+    x = digitSum(x);
+  }
+  return x;
+}
