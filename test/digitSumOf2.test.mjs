@@ -32,6 +32,13 @@ test("digitSumOf2 accepts a string that holds an integer", () => {
   assert.equal(digitSumOf2("-305"), 8);
 });
 
+test("digitSumOf2 sums every digit of an integer string beyond Number.MAX_SAFE_INTEGER", () => {
+  assert.equal(digitSumOf2("9007199254740993"), 78);
+  assert.equal(digitSumOf2("99999999999999999999999"), 207);
+  assert.equal(digitSumOf2("-99999999999999999999999"), 207);
+  assert.deepEqual(digitSumOf2All(["9007199254740993"]), [78]);
+});
+
 test("digitSumOf2 throws RangeError for any other non-integer", () => {
   assert.throws(() => digitSumOf2("1.5"), RangeError);
   assert.throws(() => digitSumOf2("abc"), RangeError);
