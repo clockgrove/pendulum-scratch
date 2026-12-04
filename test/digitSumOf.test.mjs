@@ -8,10 +8,18 @@ test("digitSumOf returns the digit sum of an integer, ignoring sign", () => {
   assert.equal(digitSumOf(-305), 8);
 });
 
-test("digitSumOf throws RangeError for every non-integer, strings included (frozen contract)", () => {
+test("digitSumOf accepts a string that holds an integer", () => {
+  assert.equal(digitSumOf("123"), 6);
+  assert.equal(digitSumOf("-305"), 8);
+  assert.equal(digitSumOf("0"), 0);
+});
+
+test("digitSumOf throws RangeError for every other non-integer", () => {
   assert.throws(() => digitSumOf(1.5), RangeError);
-  assert.throws(() => digitSumOf("123"), RangeError);
   assert.throws(() => digitSumOf(null), RangeError);
+  assert.throws(() => digitSumOf("abc"), RangeError);
+  assert.throws(() => digitSumOf("1.5"), RangeError);
+  assert.throws(() => digitSumOf(""), RangeError);
 });
 
 test("digitSumOfAll returns the digitSumOf of each entry, in order", () => {
@@ -19,7 +27,12 @@ test("digitSumOfAll returns the digitSumOf of each entry, in order", () => {
   assert.deepEqual(digitSumOfAll([]), []);
 });
 
-test("digitSumOfAll throws digitSumOf's RangeError for a non-integer entry", () => {
+test("digitSumOfAll throws digitSumOf's RangeError for a non-integer, non-integer-string entry", () => {
   assert.throws(() => digitSumOfAll([1, 2.5]), RangeError);
-  assert.throws(() => digitSumOfAll(["12"]), RangeError);
+  assert.throws(() => digitSumOfAll(["abc"]), RangeError);
+});
+
+test("digitSumOfAll accepts strings that hold integers", () => {
+  assert.deepEqual(digitSumOfAll(["12"]), [3]);
+  assert.deepEqual(digitSumOfAll(["12", -305]), [3, 8]);
 });
