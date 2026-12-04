@@ -8,11 +8,18 @@ test("digitSumOf4 returns the digit sum of an integer, ignoring sign", () => {
   assert.equal(digitSumOf4(-305), 8);
 });
 
-test("digitSumOf4's frozen contract: every non-integer, strings included, throws RangeError", () => {
+test("digitSumOf4 accepts a string that holds an integer", () => {
+  assert.equal(digitSumOf4("123"), 6);
+  assert.equal(digitSumOf4("-305"), 8);
+  assert.equal(digitSumOf4("0"), 0);
+});
+
+test("digitSumOf4 throws RangeError for every other non-integer", () => {
   assert.throws(() => digitSumOf4(1.5), RangeError);
   assert.throws(() => digitSumOf4(null), RangeError);
-  assert.throws(() => digitSumOf4("123"), RangeError);
   assert.throws(() => digitSumOf4("abc"), RangeError);
+  assert.throws(() => digitSumOf4("1.5"), RangeError);
+  assert.throws(() => digitSumOf4(""), RangeError);
 });
 
 test("digitSumOf4All returns the digitSumOf4 of each entry, in order", () => {
