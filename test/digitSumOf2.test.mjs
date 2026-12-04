@@ -26,7 +26,15 @@ test("digitSumOf2All throws TypeError when values is not an array", () => {
   assert.throws(() => digitSumOf2All(12), TypeError);
 });
 
-test("digitSumOf2 keeps its frozen contract: a string throws RangeError", () => {
+test("digitSumOf2 accepts a string that holds an integer", () => {
   assert.equal(digitSumOf2(123), 6);
-  assert.throws(() => digitSumOf2("123"), RangeError);
+  assert.equal(digitSumOf2("123"), 6);
+  assert.equal(digitSumOf2("-305"), 8);
+});
+
+test("digitSumOf2 throws RangeError for any other non-integer", () => {
+  assert.throws(() => digitSumOf2("1.5"), RangeError);
+  assert.throws(() => digitSumOf2("abc"), RangeError);
+  assert.throws(() => digitSumOf2(""), RangeError);
+  assert.throws(() => digitSumOf2(1.5), RangeError);
 });
