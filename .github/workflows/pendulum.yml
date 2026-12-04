@@ -38,7 +38,7 @@ env:
   PENDULUM_REVIEWER_MODEL: claude-fable-5-2
   PENDULUM_CREDENTIAL: api # api; plan only for your own repository
   PENDULUM_MAX_CONCURRENT: 1
-  PENDULUM_DAILY_USD: 10
+  PENDULUM_DAILY_USD: 50
   PENDULUM_MAX_USD: 5
   PENDULUM_MAX_OBJECTIVE_USD: "" # one Objective's dollars across all its stages and parts; empty: no cap
   PENDULUM_TIMEOUT_MINUTES: 240 # under 360 on hosted runners; mirrored in timeout-minutes below
