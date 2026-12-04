@@ -1,0 +1,17 @@
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { maxDigit } from "../src/maxDigit.mjs";
+
+test("maxDigit is the largest decimal digit", () => {
+  assert.equal(maxDigit(0), 0);
+  assert.equal(maxDigit(7), 7);
+  assert.equal(maxDigit(1592), 9);
+});
+
+test("maxDigit ignores the sign", () => {
+  assert.equal(maxDigit(-305), 5);
+});
+
+test("maxDigit throws a RangeError for a non-integer", () => {
+  assert.throws(() => maxDigit(1.5), RangeError);
+});
