@@ -8,11 +8,23 @@ test("digitSumOf8 returns the digit sum of an integer, ignoring sign", () => {
   assert.equal(digitSumOf8(-305), 8);
 });
 
-// Recorded decision (2) freezes this contract; the issue's digitSumOf8("123") === 6 is an open question on the PR.
-test("digitSumOf8 throws RangeError for every non-integer, strings included", () => {
+// The maintainer's decision on the Question: an integer string is accepted; every other non-integer still throws.
+test("digitSumOf8 accepts a string that holds an integer", () => {
+  assert.equal(digitSumOf8("123"), 6);
+  assert.equal(digitSumOf8("-305"), 8);
+});
+
+test("digitSumOf8 throws RangeError for every other non-integer", () => {
   assert.throws(() => digitSumOf8(1.5), RangeError);
   assert.throws(() => digitSumOf8(null), RangeError);
-  assert.throws(() => digitSumOf8("123"), RangeError);
+  assert.throws(() => digitSumOf8("abc"), RangeError);
+  assert.throws(() => digitSumOf8("1.5"), RangeError);
+  assert.throws(() => digitSumOf8(""), RangeError);
+});
+
+test("integer strings longer than 16 digits keep every digit", () => {
+  assert.equal(digitSumOf8("99999999999999999999"), 180);
+  assert.deepEqual(digitSumOf8All(["99999999999999999999"]), [180]);
 });
 
 test("digitSumOf8All returns the digitSumOf8 of each entry, in order", () => {
