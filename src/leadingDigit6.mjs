@@ -1,4 +1,4 @@
-/** The leading decimal digit of the integer `n`; the sign is ignored. Throws a RangeError for a non-integer. */
+/** The leading decimal digit of the integer `n`; for a negative `n` it returns the leading digit of `-n` (e.g. -4096 gives 4). Throws a RangeError for a non-integer. */
 export function leadingDigit6(n) {
   if (!Number.isInteger(n)) {
     throw new RangeError("leadingDigit6: n must be an integer");
