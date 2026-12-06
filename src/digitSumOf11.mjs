@@ -5,3 +5,8 @@ export function digitSumOf11(n) {
   if (!Number.isInteger(n)) throw new RangeError("digitSumOf11: n must be an integer");
   return digitSum(n);
 }
+
+/** The `digitSumOf11` of each entry of `values`, in order; an entry `digitSumOf11` refuses throws its RangeError. */
+export function digitSumOf11All(values) {
+  return values.map((n) => digitSumOf11(n));
+}
