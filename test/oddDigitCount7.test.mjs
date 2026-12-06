@@ -12,6 +12,10 @@ test("oddDigitCount7 ignores the sign", () => {
   assert.equal(oddDigitCount7(-2468), 0);
 });
 
+test("oddDigitCount7 counts the odd digits of a negative integer", () => {
+  assert.equal(oddDigitCount7(-135), 3);
+});
+
 test("oddDigitCount7 throws RangeError for a non-integer", () => {
   assert.throws(() => oddDigitCount7(1.5), RangeError);
 });
