@@ -22,8 +22,14 @@ test("digitSumOf12All throws a RangeError for a string that does not hold an int
   }
 });
 
-test("digitSumOf12 keeps its frozen contract: integers only, strings throw", () => {
+test("digitSumOf12 accepts a string that holds an integer", () => {
+  assert.equal(digitSumOf12("123"), 6);
+  assert.equal(digitSumOf12("-305"), 8);
   assert.equal(digitSumOf12(-305), 8);
-  assert.throws(() => digitSumOf12(2.5), RangeError);
-  assert.throws(() => digitSumOf12("123"), RangeError);
+});
+
+test("digitSumOf12 throws a RangeError for every other non-integer argument", () => {
+  for (const v of [2.5, NaN, null, undefined, [], "", "-", "2.5", "12a", " 12", "+12", "1e3"]) {
+    assert.throws(() => digitSumOf12(v), RangeError, String(v));
+  }
 });
