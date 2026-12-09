@@ -1,0 +1,9 @@
+name: oddDigitCount9 wrong result
+description: Report a wrong result returned by oddDigitCount9(n).
+body:
+  - type: input
+    id: argument
+    attributes:
+      label: The argument you passed
+    validations:
+      required: true
