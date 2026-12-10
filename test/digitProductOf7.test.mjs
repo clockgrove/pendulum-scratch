@@ -15,6 +15,11 @@ test("digitProductOf7 is 0 when a digit is 0", () => {
   assert.equal(digitProductOf7(1105), 0);
 });
 
+test("digitProductOf7 matches the issue's examples", () => {
+  assert.equal(digitProductOf7(234), 24);
+  assert.equal(digitProductOf7(-305), 0);
+});
+
 test("digitProductOf7 throws RangeError for a non-integer", () => {
   assert.throws(() => digitProductOf7(1.5), RangeError);
 });
