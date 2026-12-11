@@ -8,9 +8,23 @@ test("digitSumOf14 sums the decimal digits, ignoring the sign", () => {
   assert.equal(digitSumOf14(-305), 8);
 });
 
-test("digitSumOf14 keeps its frozen contract: a string throws RangeError", () => {
-  assert.throws(() => digitSumOf14("123"), RangeError);
+test("digitSumOf14 accepts a string that holds an integer", () => {
+  assert.equal(digitSumOf14("123"), 6);
+  assert.equal(digitSumOf14("-305"), 8);
+  assert.equal(digitSumOf14("0"), 0);
+});
+
+test("digitSumOf14 throws RangeError for every other non-integer argument", () => {
   assert.throws(() => digitSumOf14(1.5), RangeError);
+  assert.throws(() => digitSumOf14("1.5"), RangeError);
+  assert.throws(() => digitSumOf14("abc"), RangeError);
+  assert.throws(() => digitSumOf14(""), RangeError);
+  assert.throws(() => digitSumOf14(" 12"), RangeError);
+});
+
+test("integer strings above Number.MAX_SAFE_INTEGER keep every digit", () => {
+  assert.equal(digitSumOf14("99999999999999999999"), 180);
+  assert.deepEqual(digitSumOf14All(["99999999999999999999"]), [180]);
 });
 
 test("digitSumOf14All gives each entry's digit sum, in order", () => {
