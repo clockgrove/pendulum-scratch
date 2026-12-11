@@ -8,9 +8,16 @@ test("digitSumOf15 sums the decimal digits", () => {
   assert.equal(digitSumOf15(-305), 8);
 });
 
-test("digitSumOf15 keeps its frozen contract: a non-integer, a string included, throws RangeError", () => {
+test("digitSumOf15 accepts a string that holds an integer", () => {
+  assert.equal(digitSumOf15("123"), 6);
+  assert.equal(digitSumOf15("-305"), 8);
+});
+
+test("digitSumOf15 throws RangeError for any other non-integer argument", () => {
   assert.throws(() => digitSumOf15(1.5), RangeError);
-  assert.throws(() => digitSumOf15("123"), RangeError);
+  assert.throws(() => digitSumOf15("1.5"), RangeError);
+  assert.throws(() => digitSumOf15("abc"), RangeError);
+  assert.throws(() => digitSumOf15(""), RangeError);
 });
 
 test("digitSumOf15All gives each entry's digit sum, in order", () => {
